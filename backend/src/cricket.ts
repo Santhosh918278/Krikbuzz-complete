@@ -109,7 +109,10 @@ export function startInnings(innings = 1, target: number | null = null) {
   }
 }
 export type Score = ReturnType<typeof startInnings> & { manual?: ManualState }
-export function teamName(s: Score, index = s.innings % 2 ? 0 : 1) {
+export function battingTeamIndex(innings: number): 0 | 1 {
+  return innings % 2 ? 0 : 1
+}
+export function teamName(s: Score, index = battingTeamIndex(s.innings)) {
   return s.manual?.config.teams[index] ?? (index === 0 ? "India" : "Australia")
 }
 export function maxBalls(s: Score) {
