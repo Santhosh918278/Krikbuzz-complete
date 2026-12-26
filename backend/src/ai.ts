@@ -1,5 +1,5 @@
 import type { Score, Delivery } from "./cricket"
-import { teamName, maxBalls } from "./cricket"
+import { teamName, maxBalls, strikeRate, requiredRunRate } from "./cricket"
 import { Failure } from "./db"
 export const refusal =
   "The available match data does not contain enough information to answer this question."
@@ -145,7 +145,7 @@ export function facts(s: Score) {
   )
   const sr = leaders(
     played.filter((b) => b.balls),
-    (b) => +((b.runs * 100) / b.balls).toFixed(2),
+    (b) => strikeRate(b.runs, b.balls),
     "strike rate",
   )
   const who = teamName(s)
@@ -170,10 +170,10 @@ export function facts(s: Score) {
       s.target && !s.finished
         ? `${who} need ${s.target - s.runs} runs from ${maxBalls(s) - s.legalBalls} legal balls.`
         : "",
-    requiredRate:
-      s.target && !s.finished
-        ? `The required run rate is ${(((s.target - s.runs) * 6) / (maxBalls(s) - s.legalBalls)).toFixed(2)}.`
-        : "",
+    requiredRate: (() => {
+      const rrr = s.target && !s.finished ? requiredRunRate(s.target, s.runs, maxBalls(s) - s.legalBalls) : null
+      return rrr === null ? "" : `The required run rate is ${rrr.toFixed(2)}.`
+    })(),
     balls: `There have been ${s.legalBalls} legal deliveries this innings.`,
     overs: `${s.overs} overs have been bowled.`,
     boundaries: `${who} have hit ${fours} fours and ${sixes} sixes.`,
