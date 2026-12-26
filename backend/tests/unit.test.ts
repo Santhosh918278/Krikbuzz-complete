@@ -401,3 +401,17 @@ test("resolveProviderConfig selects defaults, custom models, and null without ke
   assert.equal(o.model, "google/gemini-2.5-flash")
   assert.equal(o.headers.Authorization, "Bearer o")
 })
+
+test("AI guards handle array payloads, URL/repeat spam, and team mismatch refusals", async () => {
+  const s = play([4, 6])
+  const arr = async () => ["not", "an", "object"]
+  assert.equal((await commentary(deliver(startInnings(), 1, 4), arr)).source, "local")
+  assert.equal((await highlights(deliver(startInnings(), 1, 6), arr)).source, "local")
+  assert.equal(await answer("What is Australia score?", s, async () => null), refusal)
+  await assert.rejects(() => moderate("visit https://example.com", async () => ({ allowed: true })), {
+    status: 422,
+  })
+  await assert.rejects(() => moderate("aaaaaaaaaaaaaaaa", async () => ({ allowed: true })), {
+    status: 422,
+  })
+})
