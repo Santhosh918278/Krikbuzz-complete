@@ -34,7 +34,7 @@ flowchart TD
 | RateWindow | Locked list of recent attempt timestamps for an identity |
 | Subscription | Browser endpoint with push keys and current user and match |
 
-[Schema](backend/prisma/schema.prisma) · [SQL migration](backend/prisma/migrations/20261222000000_foundation/migration.sql) · [Entity diagram](docs/DATABASE.md)
+[Schema](backend/prisma/schema.prisma) · [SQL migration](backend/prisma/migrations/20261222000000_foundation/migration.sql)
 
 ## Write paths
 
@@ -48,4 +48,4 @@ flowchart TD
 
 Full snapshots simplify reconnect and undo at the cost of storage. At 2.4 seconds per delivery the demo records approximately 36,000 deliveries daily. Budget disk, provider quotas and backups accordingly. The single row lock provides predictable prediction closure but may queue at an over boundary. Redis pub/sub is transient. A 350 ms database check repairs missing ball notifications, while reconnect refreshes chat, summaries and rankings. Worker retries can repeat external effects. The browser push topic reduces duplicate notifications.
 
-One hub caps connections at 5,000. For 100,000 fans, measure socket memory, network throughput, reconnect reads, event-loop delay and database lock contention. Spread connections over additional hubs with shared pub/sub, reduce payload sizes and backfill from durable storage. See [capacity walkthrough](docs/SCALING.md), [replay](docs/WEBSOCKET.md) and [cricket rules](docs/ARCHITECTURE.md).
+One hub caps connections at 5,000. For 100,000 fans, measure socket memory, network throughput, reconnect reads, event-loop delay and database lock contention. Spread connections over additional hubs with shared pub/sub, reduce payload sizes and backfill from durable storage.
