@@ -327,3 +327,17 @@ test("predictionWindow rolls over cleanly at innings end and final over", () => 
   lastOver = manualBall(lastOver, base, 7, "m", 0).score.manual!
   assert.deepEqual(predictionWindow(asScore(lastOver)), { innings: 2, over: 1 })
 })
+
+test("closed() reflects manual phase, archive flag, and final-over start", () => {
+  const fresh = setupMatch(game)
+  assert.equal(closed(asScore(fresh)), false)
+  assert.equal(closed(asScore({ ...fresh, archived: true })), true)
+  assert.equal(closed(asScore({ ...fresh, phase: "complete" })), true)
+  let s = fresh
+  for (let i = 1; i <= 6; i++) s = manualBall(s, { ...base, runs: 1 }, i, "m", 0).score.manual!
+  assert.equal(closed(asScore(s)), false)
+  s = startChase(s)
+  assert.equal(closed(asScore(s)), false)
+  s = manualBall(s, base, 7, "m", 0).score.manual!
+  assert.equal(closed(asScore(s)), true)
+})
