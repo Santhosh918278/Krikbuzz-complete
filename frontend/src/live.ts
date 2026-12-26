@@ -97,7 +97,7 @@ export function useMatch(id: string, token?: string) {
     return () => {
       ready = false
     }
-  }, [token, refresh])
+  }, [id, match, token, refresh])
   useEffect(() => {
     if (!id) return
     let current = read<Snapshot>(localStorage, cache)
@@ -274,7 +274,7 @@ export function useMatch(id: string, token?: string) {
       window.removeEventListener("online", retry)
       window.removeEventListener("offline", offline)
     }
-  }, [attempt])
+  }, [id, match, attempt])
   return { match, snapshot, status, error, retry, ranking, picks, messages, reload }
 }
 export type Live = ReturnType<typeof useMatch>
