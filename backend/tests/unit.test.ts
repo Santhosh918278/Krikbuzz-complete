@@ -1,10 +1,14 @@
 import { test } from "node:test"
 import assert from "node:assert/strict"
 import {
+  battingTeamIndex,
   deliver,
+  economy,
   overs,
   points,
+  requiredRunRate,
   startInnings,
+  strikeRate,
   rate,
   predictionWindow,
   bucketFor,
@@ -287,4 +291,16 @@ test("Questions distinguish individual boundary leaders from team totals", async
   assert.match(await answer("Who hit the most sixes?", s, local), /Mehra.*2 sixes/)
   assert.equal(await answer("Who scored in the last match?", s, local), refusal)
   assert.equal(await answer("Who hit the last four?", s, local), refusal)
+})
+
+test("battingTeamIndex, strikeRate, economy, and requiredRunRate helpers", () => {
+  assert.equal(battingTeamIndex(1), 0)
+  assert.equal(battingTeamIndex(2), 1)
+  assert.equal(battingTeamIndex(3), 0)
+  assert.equal(strikeRate(30, 20), 150)
+  assert.equal(strikeRate(10, 0), 0)
+  assert.equal(economy(45, 30), 9)
+  assert.equal(economy(12, 0), 0)
+  assert.equal(requiredRunRate(121, 61, 30), 12)
+  assert.equal(requiredRunRate(121, 61, 0), null)
 })
