@@ -6,6 +6,14 @@ import { db, publicBall, isMatch } from "./db"
 import type { Ball } from "./cricket"
 type Peer = { ws: WebSocket; id: string; cursor: number; live: boolean; alive: boolean }
 type Event = { type: string; matchId: string; [k: string]: unknown }
+export function isAllowedOrigin(origin: string | undefined, host: string | undefined, origins: string[]) {
+  if (!origin) return true
+  const normalized = origin.replace(/\/+$/, "")
+  return (
+    origins.map((o) => o.replace(/\/+$/, "")).includes(normalized) ||
+    (Boolean(host) && (normalized === `https://${host}` || normalized === `http://${host}`))
+  )
+}
 export function createHub(server: Server, origins: string[]) {
   const clients = new Set<Peer>()
   const rooms = new Map<string, number>()
@@ -128,10 +136,7 @@ export function createHub(server: Server, origins: string[]) {
       !/^\d+$/.test(value) ||
       !Number.isSafeInteger(cursor) ||
       clients.size >= 5000 ||
-      (req.headers.origin &&
-        !origins.includes(req.headers.origin) &&
-        req.headers.origin !== `https://${req.headers.host}` &&
-        req.headers.origin !== `http://${req.headers.host}`)
+      !isAllowedOrigin(req.headers.origin, req.headers.host, origins)
     ) {
       socket.end("HTTP/1.1 400 Bad Request\r\n\r\n")
       return
