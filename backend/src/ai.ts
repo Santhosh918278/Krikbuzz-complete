@@ -55,9 +55,11 @@ export const generate: Generate = async (prompt) => {
     })
     if (!res.ok) throw Error("provider")
     const json = (await res.json()) as any
-    return JSON.parse(
-      gemini ? json.candidates[0].content.parts[0].text : json.choices[0].message.content,
-    )
+    const raw = gemini
+      ? json?.candidates?.[0]?.content?.parts?.[0]?.text
+      : json?.choices?.[0]?.message?.content
+    if (typeof raw !== "string" || !raw.trim()) throw Error("empty provider response")
+    return JSON.parse(raw)
   } catch {
     metrics.failures++
     return null
