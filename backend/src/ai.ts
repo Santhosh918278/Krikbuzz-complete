@@ -66,7 +66,9 @@ export const generate: Generate = async (prompt) => {
   }
 }
 function record(value: unknown): Record<string, unknown> {
-  return value && typeof value === "object" && !Array.isArray(value) ? (value as Record<string, unknown>) : {}
+  return value && typeof value === "object" && !Array.isArray(value)
+    ? (value as Record<string, unknown>)
+    : {}
 }
 export async function moderate(text: string, llm: Generate = generate) {
   const normalized = text
@@ -178,7 +180,8 @@ export function facts(s: Score) {
         ? `${who} need ${s.target - s.runs} runs from ${maxBalls(s) - s.legalBalls} legal balls.`
         : "",
     requiredRate: (() => {
-      const rrr = s.target && !s.finished ? requiredRunRate(s.target, s.runs, maxBalls(s) - s.legalBalls) : null
+      const rrr =
+        s.target && !s.finished ? requiredRunRate(s.target, s.runs, maxBalls(s) - s.legalBalls) : null
       return rrr === null ? "" : `The required run rate is ${rrr.toFixed(2)}.`
     })(),
     balls: `There have been ${s.legalBalls} legal deliveries this innings.`,

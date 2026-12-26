@@ -6,7 +6,11 @@ import { db, publicBall, isMatch } from "./db"
 import type { Ball } from "./cricket"
 type Peer = { ws: WebSocket; id: string; cursor: number; live: boolean; alive: boolean }
 type Event = { type: string; matchId: string; [k: string]: unknown }
-export function isAllowedOrigin(origin: string | undefined, host: string | undefined, origins: string[]) {
+export function isAllowedOrigin(
+  origin: string | undefined,
+  host: string | undefined,
+  origins: string[],
+) {
   if (!origin) return true
   const normalized = origin.replace(/\/+$/, "")
   return (
