@@ -304,3 +304,17 @@ test("battingTeamIndex, strikeRate, economy, and requiredRunRate helpers", () =>
   assert.equal(requiredRunRate(121, 61, 30), 12)
   assert.equal(requiredRunRate(121, 61, 0), null)
 })
+
+test("free-hit non-wicket deliveries clear state and bowlers respect four-over limit", () => {
+  let s = play(["Nb", 4])
+  assert.equal(s.freeHit, false)
+  assert.equal(s.batters[0].fours, 1)
+  assert.equal(s.runs, 5)
+  for (let i = 3; i <= 120; i++) {
+    const prevBowler = s.bowler
+    const wasOverStart = s.deliveriesInOver === 0
+    s = deliver(s, i, 0).score
+    if (wasOverStart && !s.finished && i > 3) assert.ok(s.bowlers[prevBowler].balls <= 24)
+  }
+  assert.ok(s.bowlers.every((b) => b.balls <= 24))
+})
