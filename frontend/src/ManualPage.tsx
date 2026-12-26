@@ -1,7 +1,7 @@
 import { useState, useEffect, type ReactNode, type FormEvent } from "react"
 import { SlidersHorizontal, Undo2, Settings2, Check, ArrowLeftRight } from "lucide-react"
 import { teams } from "../../backend/src/cricket"
-import type { Entry, Setup, Extra, Wicket } from "../../backend/src/manual-engine"
+import { bowlerLimit, type Entry, type Setup, type Extra, type Wicket } from "../../backend/src/manual-engine"
 import { read, request, type Snapshot, type Session } from "./live"
 
 type Pointer = { id: string | null; revision: number }
@@ -302,7 +302,7 @@ export function ManualControls({ data, session, signIn, status, retry }: Props) 
                         <option
                           key={i}
                           value={i}
-                          disabled={i === c.lastBowler || b.balls >= Math.ceil(m.config.overs / 5) * 6}
+                          disabled={i === c.lastBowler || b.balls >= bowlerLimit(m.config)}
                         >
                           {b.name}
                         </option>
