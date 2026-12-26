@@ -40,13 +40,20 @@ export async function request<T>(
   const res = await fetch(api + path, {
     headers,
     method,
-    body: JSON.stringify(data),
+    ...(data !== undefined ? { body: JSON.stringify(data) } : {}),
     signal: AbortSignal.timeout(12000),
   })
   if (res.status === 204) return undefined as T
-  const body = await res.json()
+  const raw = await res.text()
+  let body: any = null
+  try {
+    body = raw ? JSON.parse(raw) : null
+  } catch {
+    /* Proxy or server returned a non-JSON error body. */
+  }
   if (res.status === 401 && token) window.dispatchEvent(new Event("session-expired"))
-  if (!res.ok) throw Error(body.error || "Request failed")
+  if (!res.ok) throw Error(body?.error || `Request failed (${res.status})`)
+  if (body === null) throw Error("Unexpected empty response")
   return body
 }
 export function read<T>(store: Storage, key: string): T | null {
