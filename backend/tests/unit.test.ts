@@ -138,7 +138,7 @@ import {
   type Entry,
 } from "../src/manual-engine"
 import { closed } from "../src/cricket"
-import { answerWithSource, generate } from "../src/ai"
+import { answerWithSource, generate, resolveProviderConfig } from "../src/ai"
 
 const game: Setup = {
   teams: ["Falcons", "Knights"],
@@ -385,4 +385,19 @@ test("manual-engine enforces startChase phase and selectPlayers eligibility", ()
   const afterOneBall = manualBall(s, base, 1, "p", 0).score.manual!
   assert.throws(() => selectPlayers(afterOneBall, 0, 1, 1), /eligible bowler/)
   assert.throws(() => selectPlayers(afterOneBall, 2, 1, 0), /Swap the active pair/)
+})
+
+test("resolveProviderConfig selects defaults, custom models, and null without keys", () => {
+  assert.equal(resolveProviderConfig({}, "hi"), null)
+  const g = resolveProviderConfig({ GEMINI_API_KEY: "g" }, "hi")!
+  assert.equal(g.gemini, true)
+  assert.equal(g.model, "gemini-2.5-flash")
+  assert.equal(g.headers["x-goog-api-key"], "g")
+  const q = resolveProviderConfig({ GROQ_API_KEY: "q", AI_MODEL: "custom-model" }, "hi")!
+  assert.equal(q.gemini, false)
+  assert.equal(q.model, "custom-model")
+  assert.match(q.url, /groq/)
+  const o = resolveProviderConfig({ OPENROUTER_API_KEY: "o" }, "hi")!
+  assert.equal(o.model, "google/gemini-2.5-flash")
+  assert.equal(o.headers.Authorization, "Bearer o")
 })
