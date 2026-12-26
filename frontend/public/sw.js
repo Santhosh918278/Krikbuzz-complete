@@ -34,11 +34,16 @@ self.addEventListener("fetch", (event) => {
   }
 })
 self.addEventListener("push", (event) => {
-  const msg = event.data.json()
+  let msg = { title: "Wicket update", body: "Open Krikbuzz Live for the latest score.", url: "/", seq: 0 }
+  try {
+    if (event.data) msg = { ...msg, ...event.data.json() }
+  } catch {
+    /* Ignore malformed push payloads and fall back to a generic alert. */
+  }
   event.waitUntil(
     self.registration.showNotification(msg.title, {
       body: msg.body,
-      data:{url:msg.url==="/scorer"?"/scorer":"/"},
+      data: { url: msg.url === "/scorer" ? "/scorer" : "/" },
       icon: "/icon-192.png",
       tag: "wicket-" + msg.seq,
     }),
