@@ -41,7 +41,8 @@ export async function createApp(auto = true) {
     .split(",")
     .map((s) => s.trim())
   const hub = createHub(server, origins)
-  if (process.env.TRUST_PROXY_HOPS) app.set("trust proxy", Number(process.env.TRUST_PROXY_HOPS))
+  const hops = Number(process.env.TRUST_PROXY_HOPS)
+  if (Number.isInteger(hops) && hops > 0) app.set("trust proxy", hops)
   app.use(
     helmet({
       contentSecurityPolicy: {
