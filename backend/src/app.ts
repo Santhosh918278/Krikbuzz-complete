@@ -276,7 +276,7 @@ export async function createApp(auto = true) {
     res.json({ active: Boolean(sub) })
   })
   app.delete(base + "/push", requireUser, async (req, res) => {
-    const endpoint = z.string().parse(req.body?.endpoint)
+    const endpoint = z.string().max(2048).parse(req.body?.endpoint)
     await db.subscription.deleteMany({
       where: { userId: res.locals.user.id, matchId: String(req.params.id), endpoint },
     })
