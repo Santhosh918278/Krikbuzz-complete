@@ -50,7 +50,7 @@ The same fan features work on the continuous demo and the manual match. The demo
 2. Run `npm run demo` again. After a few balls, look for `source: "ai"` on completed commentary entries. The newest one may still be pending. The admin shield shows provider calls, failures and local commentary counts for the serving instance.
 3. To check all four provider features on this computer, run `npm ci`, `npm run db:generate`, then `npm run check:ai`. This explicit check sends five synthetic requests. It fails when the provider is absent, rejects a request or returns unusable output.
 
-The keyless build has local text, a word filter, computed answers and three local highlights. This helps development but does not satisfy the live LLM requirement. A configured provider that fails during chat moderation returns 503. The delivery stream continues independently. At 2.4 seconds per ball, the demo schedules about 36,000 commentary requests per day, even without viewers. Check provider limits and spending before enabling it. User messages, questions, player names and score facts may reach the configured provider. See [AI usage log](AI_USAGE.md) and [guardrails](docs/AI_GUARDRAILS.md).
+The keyless build has local text, a word filter, computed answers and three local highlights. This helps development but does not satisfy the live LLM requirement. A configured provider that fails during chat moderation returns 503. The delivery stream continues independently. At 2.4 seconds per ball, the demo schedules about 36,000 commentary requests per day, even without viewers. Check provider limits and spending before enabling it. User messages, questions, player names and score facts may reach the configured provider. See [AI usage log](AI_USAGE.md).
 
 ## Feature status
 
@@ -83,12 +83,12 @@ The keyless build has local text, a word filter, computed answers and three loca
 | `npm run lint` and `npm test` | Formatting and unit tests |
 | `npm run test:api` | Contract tests in a temporary PostgreSQL schema |
 | `npm run check:live` and `npm run test:load` | Verify sequence progress and 50 subscribers |
-| `npm run test:ui` and `npm run test:scorer` | Browser flows on a disposable instance. Read [Testing](docs/TESTING.md) first. |
+| `npm run test:ui` and `npm run test:scorer` | Browser flows on a disposable instance (`scripts/browser.mjs` and `scripts/scorer-ui.mjs`). |
 
 For hot reload after stopping the Docker app, use `npm ci`, `npm run setup`, `npm run infra`, `npm run db:generate`, `npm run db:deploy` and `npm run dev`, in order. Open [Vite](http://localhost:5173/). The development proxy forwards the API and WebSocket to port 5000. Use Docker or the built frontend for offline testing.
 
 ## Submit
 
-Use [Deployment](docs/DEPLOYMENT.md) and [Submission checklist](docs/SUBMISSION.md). This archive contains source and deployment configuration. Publish to your own GitHub repository and provision a public, always-on host. Keep the project online through 31 January 2027. Record real URLs after verifying them.
+This archive contains source and deployment configuration (`render.yaml`, `vercel.json`, `compose.yaml`). Publish to your own GitHub repository and provision a public, always-on host. Keep the project online through 31 January 2027. Record real URLs after verifying them.
 
-[Architecture and data model](ARCHITECTURE.md) · [HTTP API](docs/API.md) · [WebSockets](docs/WEBSOCKET.md) · [AI usage](AI_USAGE.md) · [Tests](docs/TESTING.md) · [Scaling walkthrough](docs/SCALING.md) · [Requirement mapping](docs/EVALUATION.md)
+[Architecture and data model](ARCHITECTURE.md) · [AI usage](AI_USAGE.md)
