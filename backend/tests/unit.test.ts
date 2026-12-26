@@ -361,3 +361,19 @@ test("manual-engine rejects invalid runs, extras, boundaries, and run-out combin
     /one penalty run/,
   )
 })
+
+test("manual-engine records ties, bowling-side wins, and maiden overs", () => {
+  let tie = setupMatch(game)
+  for (let i = 1; i <= 6; i++) tie = manualBall(tie, { ...base, runs: 1 }, i, "t", 0).score.manual!
+  tie = startChase(tie)
+  for (let i = 7; i <= 12; i++) tie = manualBall(tie, { ...base, runs: 1 }, i, "t", 0).score.manual!
+  assert.equal(tie.phase, "complete")
+  assert.equal(tie.result, "Match tied")
+
+  let defend = setupMatch(game)
+  for (let i = 1; i <= 6; i++) defend = manualBall(defend, { ...base, runs: 2 }, i, "d", 0).score.manual!
+  defend = startChase(defend)
+  for (let i = 7; i <= 12; i++) defend = manualBall(defend, base, i, "d", 0).score.manual!
+  assert.equal(defend.result, "Falcons won by 12 runs")
+  assert.equal(defend.current.bowlers[0].maidens, 1)
+})
