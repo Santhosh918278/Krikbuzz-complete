@@ -176,7 +176,12 @@ export function useMatch(id: string, token?: string) {
         }
         ws.onmessage = (e) => {
           if (!current || finished) return
-          const v = JSON.parse(e.data)
+          let v: any
+          try {
+            v = JSON.parse(e.data)
+          } catch {
+            return
+          }
           if (v.type === "score_update") {
             retry()
             return
