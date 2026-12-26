@@ -341,3 +341,23 @@ test("closed() reflects manual phase, archive flag, and final-over start", () =>
   s = manualBall(s, base, 7, "m", 0).score.manual!
   assert.equal(closed(asScore(s)), true)
 })
+
+test("manual-engine rejects invalid runs, extras, boundaries, and run-out combinations", () => {
+  const s = setupMatch(game)
+  assert.throws(() => manualBall(s, { ...base, runs: 7 }, 1, "m", 0), /Invalid run count/)
+  assert.throws(() => manualBall(s, { ...base, extraRuns: 1 }, 1, "m", 0), /Check batter runs/)
+  assert.throws(() => manualBall(s, { ...base, extra: "wide", extraRuns: 0 }, 1, "m", 0), /Check batter runs/)
+  assert.throws(
+    () => manualBall(s, { ...base, extra: "no_ball", extraRuns: 2, runs: 1 }, 1, "m", 0),
+    /either batter runs or additional extras/,
+  )
+  assert.throws(() => manualBall(s, { ...base, runs: 3, boundary: true }, 1, "m", 0), /four or six/)
+  assert.throws(
+    () => manualBall(s, { ...base, runs: 4, boundary: true, wicket: "run_out" }, 1, "m", 0),
+    /boundary cannot also be a run-out/,
+  )
+  assert.throws(
+    () => manualBall(s, { ...base, wicket: "stumped", extra: "wide", extraRuns: 2 }, 1, "m", 0),
+    /one penalty run/,
+  )
+})
