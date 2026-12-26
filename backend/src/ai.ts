@@ -108,10 +108,10 @@ export async function commentary(b: Delivery, llm: Generate = generate) {
           " extra" +
           (b.extraRuns === 1 ? "" : "s") +
           " (" +
-          b.entry.extra.replace("_", "-") +
+          b.entry.extra.replaceAll("_", "-") +
           ")"
         : "",
-      b.isWicket ? b.dismissed + " out, " + b.entry.wicket.replace("_", " ") : "",
+      b.isWicket ? b.dismissed + " out, " + b.entry.wicket.replaceAll("_", " ") : "",
     ]
       .filter(Boolean)
       .join(" · ")
