@@ -33,7 +33,7 @@ async function notify(b: Ball) {
     seq: b.seq,
     url: b.score.manual ? "/scorer" : "/",
     title: `Wicket! ${teamName(b.score)} ${b.score.runs}/${b.score.wickets}`,
-    body: `${b.dismissed ?? b.batter} · ${b.dismissalType?.replace("_", " ")} • ${b.score.overs} overs`,
+    body: `${b.dismissed ?? b.batter} · ${b.dismissalType?.replaceAll("_", " ") || "out"} • ${b.score.overs} overs`,
   })
   for (let i = 0; i < subs.length; i += 20) {
     await Promise.all(
