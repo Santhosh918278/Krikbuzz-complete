@@ -415,3 +415,14 @@ test("AI guards handle array payloads, URL/repeat spam, and team mismatch refusa
     status: 422,
   })
 })
+
+import { isAllowedOrigin } from "../src/hub"
+test("isAllowedOrigin normalizes trailing slashes and blocks foreign hosts", () => {
+  const allowed = ["https://app.example.com/", "http://localhost:5173"]
+  assert.equal(isAllowedOrigin(undefined, "localhost:5000", allowed), true)
+  assert.equal(isAllowedOrigin("https://app.example.com", "api.example.com", allowed), true)
+  assert.equal(isAllowedOrigin("https://app.example.com/", "api.example.com", allowed), true)
+  assert.equal(isAllowedOrigin("http://localhost:5000", "localhost:5000", allowed), true)
+  assert.equal(isAllowedOrigin("https://evil.example.com", "api.example.com", allowed), false)
+  assert.equal(isAllowedOrigin("https://evil.example.com", undefined, allowed), false)
+})
