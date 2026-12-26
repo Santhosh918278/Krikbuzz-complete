@@ -377,3 +377,12 @@ test("manual-engine records ties, bowling-side wins, and maiden overs", () => {
   assert.equal(defend.result, "Falcons won by 12 runs")
   assert.equal(defend.current.bowlers[0].maidens, 1)
 })
+
+test("manual-engine enforces startChase phase and selectPlayers eligibility", () => {
+  const s = setupMatch({ ...game, overs: 2 })
+  assert.throws(() => startChase(s), /first innings must finish/)
+  assert.throws(() => selectPlayers(s, 0, 0, 0), /two different available batters/)
+  const afterOneBall = manualBall(s, base, 1, "p", 0).score.manual!
+  assert.throws(() => selectPlayers(afterOneBall, 0, 1, 1), /eligible bowler/)
+  assert.throws(() => selectPlayers(afterOneBall, 2, 1, 0), /Swap the active pair/)
+})
