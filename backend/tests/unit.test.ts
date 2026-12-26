@@ -426,3 +426,16 @@ test("isAllowedOrigin normalizes trailing slashes and blocks foreign hosts", () 
   assert.equal(isAllowedOrigin("https://evil.example.com", "api.example.com", allowed), false)
   assert.equal(isAllowedOrigin("https://evil.example.com", undefined, allowed), false)
 })
+
+import { validEndpoint } from "../src/workers"
+test("validEndpoint only allows trusted HTTPS push services without credentials or ports", () => {
+  assert.equal(validEndpoint("https://fcm.googleapis.com/fcm/send/abc"), true)
+  assert.equal(validEndpoint("https://updates.push.services.mozilla.com/wpush/v2/x"), true)
+  assert.equal(validEndpoint("https://web.push.apple.com/token"), true)
+  assert.equal(validEndpoint("https://wns2-bl2p.notify.windows.com/w/?token=1"), true)
+  assert.equal(validEndpoint("http://fcm.googleapis.com/fcm/send/abc"), false)
+  assert.equal(validEndpoint("https://fcm.googleapis.com:8443/fcm/send/abc"), false)
+  assert.equal(validEndpoint("https://user:pass@fcm.googleapis.com/fcm/send/abc"), false)
+  assert.equal(validEndpoint("https://evil.example.com/push"), false)
+  assert.equal(validEndpoint("not-a-url"), false)
+})
