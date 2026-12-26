@@ -25,6 +25,7 @@
     "check:live": "node scripts/check-live.mjs",
     "format": "prettier --write backend/src backend/tests frontend/src scripts",
     "lint": "prettier --check backend/src backend/tests frontend/src scripts",
+    "typecheck": "tsc --noEmit -p backend/tsconfig.json && tsc --noEmit -p frontend/tsconfig.json",
     "demo": "node scripts/setup.mjs --docker",
     "demo:pair": "node scripts/setup.mjs --docker --pair",
     "stop": "docker compose --env-file backend/.env --profile pair down",
