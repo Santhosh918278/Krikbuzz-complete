@@ -184,7 +184,7 @@ export function deliver(
   }
   s.overs = overs(s.legalBalls)
   s.runRate = rate(s.runs, s.legalBalls)
-  s.finished = s.legalBalls === 120 || s.wickets === 10 || (s.target !== null && s.runs >= s.target)
+  s.finished = s.legalBalls === maxBalls(s) || s.wickets === 10 || (s.target !== null && s.runs >= s.target)
   if (wicket && !s.finished) {
     s.striker = s.wickets + 1
     s.batters[s.striker].played = true
