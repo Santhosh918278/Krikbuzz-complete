@@ -318,3 +318,12 @@ test("free-hit non-wicket deliveries clear state and bowlers respect four-over l
   }
   assert.ok(s.bowlers.every((b) => b.balls <= 24))
 })
+
+test("predictionWindow rolls over cleanly at innings end and final over", () => {
+  const finished = play(Array(10).fill("W"))
+  assert.deepEqual(predictionWindow(finished), { innings: 2, over: 1 })
+  let lastOver = setupMatch({ ...game, overs: 2 })
+  for (let i = 1; i <= 6; i++) lastOver = manualBall(lastOver, base, i, "m", 0).score.manual!
+  lastOver = manualBall(lastOver, base, 7, "m", 0).score.manual!
+  assert.deepEqual(predictionWindow(asScore(lastOver)), { innings: 2, over: 1 })
+})
