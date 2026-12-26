@@ -14,7 +14,7 @@ This codebase was prepared with ChatGPT / Codex assistance. The following descri
 
 ## Runtime model use
 
-The backend reads the chosen key and model from environment variables. A provider can return JSON for commentary on a delivery, a phrasing of a verified answer, a moderation decision or three innings highlights. All statistics come from stored data. The server validates output before displaying it. Unsupported questions receive a refusal. See [guardrails](docs/AI_GUARDRAILS.md).
+The backend reads the chosen key and model from environment variables. A provider can return JSON for commentary on a delivery, a phrasing of a verified answer, a moderation decision or three innings highlights. All statistics come from stored data. The server validates output before displaying it. Unsupported questions receive a refusal.
 
 - Commentary, stored chat and summaries carry their source. Ask replies include `seq` and `source`. Local fallbacks are labeled separately.
 - Provider requests can contain names, delivery facts, questions and submitted messages. Never include secrets or confidential personal information in the chat. No credentials belong in this file.
