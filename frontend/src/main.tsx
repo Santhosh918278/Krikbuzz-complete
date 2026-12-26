@@ -51,7 +51,8 @@ function App({ id }: { id: string }) {
   function login(user: Session | null) {
     changeOps(null)
     save(user)
-    sessionStorage.setItem("account", JSON.stringify(user))
+    if (user) sessionStorage.setItem("account", JSON.stringify(user))
+    else sessionStorage.removeItem("account")
     toggle(false)
     notice("")
   }
