@@ -162,7 +162,7 @@ function App({ id }: { id: string }) {
                 <ShieldCheck />
               </button>
             )}
-            <button className="icon" aria-label="Toggle theme" onClick={() => theme(!dark)}>
+            <button className="icon" aria-label={dark ? "Switch to light theme" : "Switch to dark theme"} aria-pressed={dark} onClick={() => theme(!dark)}>
               {dark ? <Sun /> : <Moon />}
             </button>
             {id && (
