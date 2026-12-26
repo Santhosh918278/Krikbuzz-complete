@@ -1,4 +1,4 @@
-import { rate, predictionWindow, type Score, type Delivery } from "./cricket"
+import { overs, rate, predictionWindow, type Score, type Delivery } from "./cricket"
 export type Setup = {
   teams: [string, string]
   players: [string[], string[]]
@@ -319,9 +319,7 @@ export function recordBall(state: ManualState, entry: Entry, seq: number): Manua
   return s
 }
 
-export function overs(balls: number) {
-  return Math.floor(balls / 6) + "." + (balls % 6)
-}
+export { overs }
 
 // A normalized score lets both modes use the same predictions, AI and scorecard.
 export function asScore(m: ManualState): Score {
