@@ -13,6 +13,15 @@ export function overs(balls: number) {
 export function rate(runs: number, balls: number) {
   return balls ? +((runs * 6) / balls).toFixed(2) : 0
 }
+export function strikeRate(runs: number, balls: number) {
+  return balls ? +((runs * 100) / balls).toFixed(2) : 0
+}
+export function economy(runs: number, balls: number) {
+  return rate(runs, balls)
+}
+export function requiredRunRate(target: number, runs: number, remainingBalls: number) {
+  return remainingBalls > 0 ? +(((target - runs) * 6) / remainingBalls).toFixed(2) : null
+}
 export const teams = {
   IND: {
     name: "India",
