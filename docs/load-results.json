@@ -1,0 +1,35 @@
+{
+  "clients": 50,
+  "instances": 2,
+  "allClientBalls": 9,
+  "partialGroupBalls": 3,
+  "expectedLive": 570,
+  "receivedLive": 570,
+  "missing": 0,
+  "duplicate": 0,
+  "unordered": 0,
+  "socketErrors": 0,
+  "reconnected": 10,
+  "replaySuccessPercent": 100,
+  "maximumBySequenceMs": {
+    "10": 18,
+    "11": 36,
+    "12": 21,
+    "13": 32,
+    "14": 23,
+    "15": 19,
+    "16": 50,
+    "17": 17,
+    "18": 32,
+    "19": 34,
+    "20": 12,
+    "21": 12
+  },
+  "ms": {
+    "average": 22.33,
+    "min": 9,
+    "p95": 42,
+    "p99": 49,
+    "max": 50
+  }
+}

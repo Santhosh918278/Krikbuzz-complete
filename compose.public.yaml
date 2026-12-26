@@ -1,0 +1,28 @@
+# Optional overlay for a dedicated, publicly reachable Docker host.
+services:
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      api:
+        condition: service_healthy
+      replica:
+        condition: service_healthy
+    environment:
+      DOMAIN: ${DOMAIN:?Set DOMAIN to your public hostname without https or a path}
+    ports: ["80:80", "443:443"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - proxy-data:/data
+      - proxy-config:/config
+  api:
+    environment:
+      FRONTEND_URL: https://${DOMAIN}
+      TRUST_PROXY_HOPS: "1"
+  replica:
+    environment:
+      FRONTEND_URL: https://${DOMAIN}
+      TRUST_PROXY_HOPS: "1"
+volumes:
+  proxy-data: {}
+  proxy-config: {}

@@ -1,0 +1,39 @@
+{
+  "name": "krikbuzz-live",
+  "private": true,
+  "version": "1.0.0",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=22.13"
+  },
+  "scripts": {
+    "setup": "node scripts/setup.mjs",
+    "db:generate": "npm run generate -w backend",
+    "db:deploy": "npm run deploy -w backend",
+    "dev": "concurrently -k -n API,UI \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run db:generate && npm run build --workspaces",
+    "start": "npm run start -w backend",
+    "test": "npm test -w backend",
+    "test:api": "npm run integration -w backend",
+    "test:load": "node scripts/load.mjs",
+    "test:ui": "node scripts/browser.mjs",
+    "test:scorer": "node scripts/scorer-ui.mjs",
+    "check:ai": "node --import tsx scripts/check-ai.mjs",
+    "check:live": "node scripts/check-live.mjs",
+    "format": "prettier --write backend/src backend/tests frontend/src scripts",
+    "lint": "prettier --check backend/src backend/tests frontend/src scripts",
+    "demo": "node scripts/setup.mjs --docker",
+    "demo:pair": "node scripts/setup.mjs --docker --pair",
+    "stop": "docker compose --env-file backend/.env --profile pair down",
+    "infra": "docker compose --env-file backend/.env up -d --wait postgres redis",
+    "push:keys": "node scripts/push.mjs"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "playwright": "^1.55.0",
+    "prettier": "^3.6.2"
+  }
+}

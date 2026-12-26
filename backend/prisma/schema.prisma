@@ -1,0 +1,124 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  FAN
+  ADMIN
+}
+
+model User {
+  id            String         @id @default(uuid())
+  name          String
+  email         String         @unique
+  passwordHash  String
+  role          Role           @default(FAN)
+  createdAt     DateTime       @default(now())
+  updatedAt     DateTime       @updatedAt
+  predictions   Prediction[]
+  messages      Chat[]
+  subscriptions Subscription[]
+}
+
+// This row serializes the simulator and the prediction lock at ball one.
+model Match {
+  id          String       @id
+  seq         Int          @default(0)
+  state       Json
+  due         BigInt       @default(0)
+  balls       Ball[]
+  predictions Prediction[]
+  messages    Chat[]
+  summaries   Summary[]
+}
+
+model Ball {
+  matchId    String
+  match      Match    @relation(fields: [matchId], references: [id])
+  seq        Int
+  innings    Int
+  over       Int
+  totalRuns  Int
+  isLegal    Boolean
+  isWicket   Boolean
+  payload    Json
+  commentary String?
+  source     String?
+  createdAt  DateTime @default(now())
+
+  @@id([matchId, seq])
+  @@index([matchId, innings, over])
+}
+
+model Prediction {
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  matchId   String
+  match     Match    @relation(fields: [matchId], references: [id])
+  innings   Int
+  over      Int
+  bucket    String
+  status    String   @default("pending")
+  points    Int      @default(0)
+  actual    Int?
+  createdAt DateTime @default(now())
+
+  @@id([userId, matchId, innings, over])
+  @@index([matchId, innings, over, status])
+}
+
+model Chat {
+  id        String   @id @default(uuid())
+  matchId   String
+  match     Match    @relation(fields: [matchId], references: [id])
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  text      String
+  source    String
+  createdAt DateTime @default(now())
+
+  @@index([matchId, createdAt])
+}
+
+model Summary {
+  matchId    String
+  match      Match    @relation(fields: [matchId], references: [id])
+  innings    Int
+  highlights String[]
+  source     String
+
+  @@id([matchId, innings])
+}
+
+model Job {
+  id       String   @id
+  matchId  String
+  seq      Int
+  kind     String
+  due      DateTime @default(now())
+  attempts Int      @default(0)
+
+  @@index([due])
+}
+
+model Subscription {
+  endpoint String @id
+  userId   String
+  user     User   @relation(fields: [userId], references: [id])
+  matchId  String
+  keys     Json
+}
+
+// All replicas use one PostgreSQL sliding window per key, even during Redis outages.
+model RateWindow {
+  id        String   @id
+  times     Json
+  updatedAt DateTime @updatedAt
+
+  @@index([updatedAt])
+}
