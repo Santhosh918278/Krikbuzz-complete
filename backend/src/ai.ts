@@ -8,11 +8,10 @@ export const configured = () =>
 export const metrics = { calls: 0, failures: 0, local: 0 }
 type Generate = (prompt: string) => Promise<unknown>
 // Provider responses are untrusted. Only validated fields can reach the browser.
-export const generate: Generate = async (prompt) => {
-  if (!configured()) return null
-  const env = process.env
-  const gemini = !!env.GEMINI_API_KEY,
-    groq = !!env.GROQ_API_KEY
+export function resolveProviderConfig(env: NodeJS.ProcessEnv, prompt: string) {
+  if (!env.GEMINI_API_KEY && !env.GROQ_API_KEY && !env.OPENROUTER_API_KEY) return null
+  const gemini = !!env.GEMINI_API_KEY
+  const groq = !!env.GROQ_API_KEY
   const model =
     env.AI_MODEL ||
     (gemini ? "gemini-2.5-flash" : groq ? "llama-3.3-70b-versatile" : "google/gemini-2.5-flash")
@@ -40,6 +39,12 @@ export const generate: Generate = async (prompt) => {
         response_format: { type: "json_object" },
         max_tokens: 512,
       }
+  return { gemini, model, url, headers, body }
+}
+export const generate: Generate = async (prompt) => {
+  const provider = resolveProviderConfig(process.env, prompt)
+  if (!provider) return null
+  const { gemini, url, headers, body } = provider
   metrics.calls++
   try {
     const res = await fetch(url, {
