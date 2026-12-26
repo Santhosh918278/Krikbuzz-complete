@@ -14,7 +14,7 @@ import {
   EyeOff,
   CheckCircle2,
 } from "lucide-react"
-import { teamName, closed } from "../../backend/src/cricket"
+import { battingTeamIndex, teamName, closed } from "../../backend/src/cricket"
 import { request, type Live, type Session, type Bucket } from "./live"
 type Props = { live: Live; session: Session | null; signIn: () => void }
 export function Login({ close, save }: { close: () => void; save: (s: Session) => void }) {
@@ -161,7 +161,7 @@ export function Predictions({
       <p>
         How many runs in{" "}
         <b>
-          {teamName(score, next.innings % 2 ? 0 : 1)} over {next.over}
+          {teamName(score, battingTeamIndex(next.innings))} over {next.over}
         </b>
         ?
       </p>
@@ -202,7 +202,7 @@ export function Predictions({
           <summary>My predictions</summary>
           {live.picks.map((row) => (
             <p key={row.innings + "-" + row.over}>
-              #{Math.ceil(row.innings / 2)} · {teamName(score, row.innings % 2 ? 0 : 1)} {row.over} ·{" "}
+              #{Math.ceil(row.innings / 2)} · {teamName(score, battingTeamIndex(row.innings))} {row.over} ·{" "}
               {row.bucket} · {row.status === "scored" ? `+${row.points} pts` : row.status}
             </p>
           ))}
