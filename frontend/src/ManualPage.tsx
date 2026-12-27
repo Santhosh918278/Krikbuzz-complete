@@ -135,7 +135,13 @@ export function ManualControls({ data, session, signIn, status, retry }: Props) 
   }
   async function setup(e: FormEvent) {
     e.preventDefault()
-    const clean: Setup = { ...config, players: [[], []] }
+    const teamA = config.teams[0].trim()
+    const teamB = config.teams[1].trim()
+    if (!teamA || !teamB || teamA.toLowerCase() === teamB.toLowerCase()) {
+      fail("Enter two different team names.")
+      return
+    }
+    const clean: Setup = { ...config, teams: [teamA, teamB], venue: config.venue.trim(), players: [[], []] }
     for (const i of [0, 1] as const) {
       const list = config.players[i].map((x) => x.trim()).filter(Boolean)
       if (
@@ -310,6 +316,7 @@ export function ManualControls({ data, session, signIn, status, retry }: Props) 
                     </select>
                   </label>
                   <button
+                    type="button"
                     className="subtle"
                     onClick={() => select({ ...p, striker: p.nonStriker, nonStriker: p.striker })}
                   >
@@ -337,7 +344,7 @@ export function ManualControls({ data, session, signIn, status, retry }: Props) 
                       {c.freeHit ? " · Free hit" : ""}
                     </small>
                   </div>
-                  <div className="run-grid">
+                  <div className="run-grid" role="group" aria-label="Batter runs">
                     {[0, 1, 2, 3, 4, 5, 6].map((n) => (
                       <button
                         key={n}
