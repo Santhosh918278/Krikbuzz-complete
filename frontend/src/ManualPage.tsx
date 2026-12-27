@@ -1,7 +1,13 @@
 import { useState, useEffect, type ReactNode, type FormEvent } from "react"
 import { SlidersHorizontal, Undo2, Settings2, Check, ArrowLeftRight } from "lucide-react"
 import { teams } from "../../backend/src/cricket"
-import { bowlerLimit, type Entry, type Setup, type Extra, type Wicket } from "../../backend/src/manual-engine"
+import {
+  bowlerLimit,
+  type Entry,
+  type Setup,
+  type Extra,
+  type Wicket,
+} from "../../backend/src/manual-engine"
 import { read, request, type Snapshot, type Session } from "./live"
 
 type Pointer = { id: string | null; revision: number }
@@ -141,7 +147,12 @@ export function ManualControls({ data, session, signIn, status, retry }: Props) 
       fail("Enter two different team names.")
       return
     }
-    const clean: Setup = { ...config, teams: [teamA, teamB], venue: config.venue.trim(), players: [[], []] }
+    const clean: Setup = {
+      ...config,
+      teams: [teamA, teamB],
+      venue: config.venue.trim(),
+      players: [[], []],
+    }
     for (const i of [0, 1] as const) {
       const list = config.players[i].map((x) => x.trim()).filter(Boolean)
       if (

@@ -346,7 +346,10 @@ test("manual-engine rejects invalid runs, extras, boundaries, and run-out combin
   const s = setupMatch(game)
   assert.throws(() => manualBall(s, { ...base, runs: 7 }, 1, "m", 0), /Invalid run count/)
   assert.throws(() => manualBall(s, { ...base, extraRuns: 1 }, 1, "m", 0), /Check batter runs/)
-  assert.throws(() => manualBall(s, { ...base, extra: "wide", extraRuns: 0 }, 1, "m", 0), /Check batter runs/)
+  assert.throws(
+    () => manualBall(s, { ...base, extra: "wide", extraRuns: 0 }, 1, "m", 0),
+    /Check batter runs/,
+  )
   assert.throws(
     () => manualBall(s, { ...base, extra: "no_ball", extraRuns: 2, runs: 1 }, 1, "m", 0),
     /either batter runs or additional extras/,

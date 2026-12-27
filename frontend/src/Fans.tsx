@@ -40,7 +40,14 @@ export function Login({ close, save }: { close: () => void; save: (s: Session) =
     }
   }
   return (
-    <dialog ref={dialog} onCancel={close} onClick={(e) => { if (e.target === dialog.current) close() }} aria-label="Account">
+    <dialog
+      ref={dialog}
+      onCancel={close}
+      onClick={(e) => {
+        if (e.target === dialog.current) close()
+      }}
+      aria-label="Account"
+    >
       <div className="row">
         <h2>{signup ? "Create account" : "Sign in"}</h2>
         <button aria-label="Close" className="icon" onClick={close}>
@@ -202,8 +209,8 @@ export function Predictions({
           <summary>My predictions</summary>
           {live.picks.map((row) => (
             <p key={row.innings + "-" + row.over}>
-              #{Math.ceil(row.innings / 2)} · {teamName(score, battingTeamIndex(row.innings))} {row.over} ·{" "}
-              {row.bucket} · {row.status === "scored" ? `+${row.points} pts` : row.status}
+              #{Math.ceil(row.innings / 2)} · {teamName(score, battingTeamIndex(row.innings))} {row.over}{" "}
+              · {row.bucket} · {row.status === "scored" ? `+${row.points} pts` : row.status}
             </p>
           ))}
         </details>

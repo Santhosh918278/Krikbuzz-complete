@@ -1,4 +1,12 @@
-import { battingTeamIndex, economy, overs, requiredRunRate, strikeRate, teamName, maxBalls } from "../../backend/src/cricket"
+import {
+  battingTeamIndex,
+  economy,
+  overs,
+  requiredRunRate,
+  strikeRate,
+  teamName,
+  maxBalls,
+} from "../../backend/src/cricket"
 import { useState } from "react"
 import { ArrowRight, Radio, Star, ChevronRight } from "lucide-react"
 import type { Score, Snapshot, Ball } from "./live"
@@ -191,7 +199,9 @@ export function Hero({ data: d, status, open }: { data: Snapshot; status: string
                     {s.freeHit ? "Free hit · " : ""}Need <b>{s.target - s.runs}</b> off{" "}
                     <b>{maxBalls(s) - s.legalBalls}</b>
                     <em /> RRR{" "}
-                    <b>{requiredRunRate(s.target, s.runs, maxBalls(s) - s.legalBalls)?.toFixed(2) ?? "—"}</b>
+                    <b>
+                      {requiredRunRate(s.target, s.runs, maxBalls(s) - s.legalBalls)?.toFixed(2) ?? "—"}
+                    </b>
                   </>
                 ) : (
                   <>
@@ -231,10 +241,7 @@ export function Hero({ data: d, status, open }: { data: Snapshot; status: string
           <span>
             {bow.name}{" "}
             <b>
-              {bow.wickets}/{bow.runs}{" "}
-              <span>
-                ({overs(bow.balls)})
-              </span>
+              {bow.wickets}/{bow.runs} <span>({overs(bow.balls)})</span>
             </b>
           </span>
         </span>
@@ -395,8 +402,9 @@ export function Scorecard({ data: d }: { data: Snapshot }) {
             Innings highlights
           </h2>
           <p>
-            Match {Math.ceil(d.summary.innings / 2)} · {teamName(d.score, battingTeamIndex(d.summary.innings))}{" "}
-            · {d.summary.source === "ai" ? "AI" : "Scorecard"}
+            Match {Math.ceil(d.summary.innings / 2)} ·{" "}
+            {teamName(d.score, battingTeamIndex(d.summary.innings))} ·{" "}
+            {d.summary.source === "ai" ? "AI" : "Scorecard"}
           </p>
           {d.summary.highlights.map((line, i) => (
             <p key={i}>
