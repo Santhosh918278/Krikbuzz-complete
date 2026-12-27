@@ -383,7 +383,7 @@ export function Ask({ live }: Props) {
       return
     }
     const utterance = new SpeechSynthesisUtterance(text)
-    utterance.onend = utterance.onerror = () => speak(null)
+    utterance.onend = utterance.onerror = () => speak((curr) => (curr === id ? null : curr))
     speak(id)
     window.speechSynthesis.speak(utterance)
   }
