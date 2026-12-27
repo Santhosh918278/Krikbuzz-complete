@@ -40,7 +40,7 @@ export function Login({ close, save }: { close: () => void; save: (s: Session) =
     }
   }
   return (
-    <dialog ref={dialog} onCancel={close} aria-label="Account">
+    <dialog ref={dialog} onCancel={close} onClick={(e) => { if (e.target === dialog.current) close() }} aria-label="Account">
       <div className="row">
         <h2>{signup ? "Create account" : "Sign in"}</h2>
         <button aria-label="Close" className="icon" onClick={close}>
