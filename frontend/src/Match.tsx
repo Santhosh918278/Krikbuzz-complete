@@ -257,7 +257,7 @@ export function Feed({ data }: { data: Snapshot }) {
           <Radio />
           Ball by ball
         </h2>
-        <div className="filters">
+        <div className="filters" role="group" aria-label="Filter deliveries">
           {["All", "Boundaries", "Wickets"].map((v) => (
             <button key={v} aria-pressed={filter === v} onClick={() => setFilter(v)}>
               {v}
@@ -309,14 +309,15 @@ function Table({ s }: { s: Score }) {
         </b>
       </div>
       <table>
+        <caption className="sr-only">{teamName(s)} batting scorecard</caption>
         <thead>
           <tr>
-            <th>Batter</th>
-            <th>R</th>
-            <th>B</th>
-            <th>4s</th>
-            <th>6s</th>
-            <th>SR</th>
+            <th scope="col">Batter</th>
+            <th scope="col">R</th>
+            <th scope="col">B</th>
+            <th scope="col">4s</th>
+            <th scope="col">6s</th>
+            <th scope="col">SR</th>
           </tr>
         </thead>
         <tbody>
@@ -324,7 +325,7 @@ function Table({ s }: { s: Score }) {
             .filter((p) => p.played)
             .map((p) => (
               <tr key={p.name}>
-                <th>
+                <th scope="row">
                   {p.name}
                   <small>
                     {p.out
@@ -350,14 +351,15 @@ function Table({ s }: { s: Score }) {
         {s.target ? ` · Target ${s.target}` : ""}
       </p>
       <table>
+        <caption className="sr-only">{teamName(s)} bowling figures</caption>
         <thead>
           <tr>
-            <th>Bowler</th>
-            <th>O</th>
-            <th>M</th>
-            <th>R</th>
-            <th>W</th>
-            <th>Eco</th>
+            <th scope="col">Bowler</th>
+            <th scope="col">O</th>
+            <th scope="col">M</th>
+            <th scope="col">R</th>
+            <th scope="col">W</th>
+            <th scope="col">Eco</th>
           </tr>
         </thead>
         <tbody>
@@ -366,7 +368,7 @@ function Table({ s }: { s: Score }) {
             .reverse()
             .map((p) => (
               <tr key={p.name}>
-                <th>{p.name}</th>
+                <th scope="row">{p.name}</th>
                 <td>{overs(p.balls)}</td>
                 <td>{p.maidens}</td>
                 <td>{p.runs}</td>
