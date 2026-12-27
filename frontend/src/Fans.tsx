@@ -329,8 +329,11 @@ export function Ask({ live }: Props) {
     [error, fail] = useState(""),
     [busy, wait] = useState(false),
     [listening, listen] = useState(false),
-    [speaking, speak] = useState(false)
-  const [rows, save] = useState<{ question: string; answer: string; seq: number; source?: string }[]>([])
+    [speakingId, speak] = useState<number | null>(null)
+  const [rows, save] = useState<
+    { id: number; question: string; answer: string; seq: number; source?: string }[]
+  >([])
+  const nextId = useRef(0)
   const mic = useRef<any>(null)
   const Recognition = (window as any).SpeechRecognition || (window as any).webkitSpeechRecognition
   const voice = "speechSynthesis" in window
@@ -347,7 +350,7 @@ export function Ask({ live }: Props) {
     fail("")
     try {
       const reply = await request<{ answer: string; seq: number }>(live.match + "/ask", { question })
-      save((r) => [{ question, ...reply }, ...r].slice(0, 10))
+      save((r) => [{ id: ++nextId.current, question, ...reply }, ...r].slice(0, 10))
       set("")
     } catch (e: any) {
       fail(e.message)
@@ -373,15 +376,15 @@ export function Ask({ live }: Props) {
       fail("Voice input is unavailable in this browser.")
     }
   }
-  function readAloud(text: string) {
+  function readAloud(id: number, text: string) {
     window.speechSynthesis.cancel()
-    if (speaking) {
-      speak(false)
+    if (speakingId === id) {
+      speak(null)
       return
     }
     const utterance = new SpeechSynthesisUtterance(text)
-    utterance.onend = utterance.onerror = () => speak(false)
-    speak(true)
+    utterance.onend = utterance.onerror = () => speak(null)
+    speak(id)
     window.speechSynthesis.speak(utterance)
   }
   return (
@@ -439,8 +442,8 @@ export function Ask({ live }: Props) {
       {error && <p role="alert">{error}</p>}
       <div aria-live="polite">
         {busy && <p>Checking the scorecard…</p>}
-        {rows.map((r, i) => (
-          <div className="answer" key={i}>
+        {rows.map((r) => (
+          <div className="answer" key={r.id}>
             <b>{r.question}</b>
             <p>{r.answer}</p>
             <small>
@@ -449,11 +452,11 @@ export function Ask({ live }: Props) {
             </small>
             {voice && (
               <button
-                aria-label={speaking ? "Stop audio" : "Read aloud"}
+                aria-label={speakingId === r.id ? "Stop audio" : "Read aloud"}
                 className="icon"
-                onClick={() => readAloud(r.answer)}
+                onClick={() => readAloud(r.id, r.answer)}
               >
-                {speaking ? <Square /> : <Volume2 />}
+                {speakingId === r.id ? <Square /> : <Volume2 />}
               </button>
             )}
           </div>
